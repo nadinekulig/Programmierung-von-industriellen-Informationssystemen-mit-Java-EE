@@ -1,0 +1,40 @@
+{
+  "sha256": "871932b465d30a518ffdd6f9e9ac12f97db48a148266625c5149381e4aafbd3b",
+  "original_zeilen": 30219,
+  "original_entitaeten": 252,
+  "original_zeitraum": [
+    1750,
+    2025
+  ],
+  "original_doppelte_entity_jahr_schluessel": 0,
+  "original_negative_werte": 0,
+  "original_zeilen_mit_wert_null_tonnen": 1330,
+  "laender_und_gebiete": 220,
+  "emissionszeilen": 24109,
+  "emissionszeitraum": [
+    1750,
+    2025
+  ],
+  "ausgeschlossene_zeilen": 6110,
+  "ausgeschlossene_entitaeten": 32,
+  "zeilen_ohne_code": 3330,
+  "zeilen_mit_nicht_iso_code": 2780,
+  "max_original_nachkommastellen_exportierter_werte": 5,
+  "durch_rundung_veraenderte_werte": 25,
+  "max_rundungsdifferenz_tonnen": "0.0005",
+  "min_max_exportierter_wert_tonnen": [
+    "0.000",
+    "12417493000.000"
+  ],
+  "fremdschluessel_eindeutigkeit_und_decimal": "geprüft",
+  "metadaten": {
+    "titel": "Annual CO₂ emissions",
+    "quelle": "Global Carbon Budget (2026) – with major processing by Our World in Data",
+    "originalquelle": "Global Carbon Budget (2026) – with major processing by Our World in Data. “Annual CO₂ emissions” [dataset]. Global Carbon Project, “Global Carbon Budget v11” [original data].",
+    "einheit": "tonnes",
+    "indikator_id": 1356777,
+    "aktualisiert": "2026-11-10",
+    "heruntergeladen": "2026-11-25",
+    "aktive_filter": {}
+  }
+}

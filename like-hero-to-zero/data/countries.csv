@@ -1,0 +1,221 @@
+id,name,iso_code
+1,Aruba,ABW
+2,Afghanistan,AFG
+3,Angola,AGO
+4,Anguilla,AIA
+5,Albania,ALB
+6,Andorra,AND
+7,United Arab Emirates,ARE
+8,Argentina,ARG
+9,Armenia,ARM
+10,Antarctica,ATA
+11,Antigua and Barbuda,ATG
+12,Australia,AUS
+13,Austria,AUT
+14,Azerbaijan,AZE
+15,Burundi,BDI
+16,Belgium,BEL
+17,Benin,BEN
+18,Bonaire Sint Eustatius and Saba,BES
+19,Burkina Faso,BFA
+20,Bangladesh,BGD
+21,Bulgaria,BGR
+22,Bahrain,BHR
+23,Bahamas,BHS
+24,Bosnia and Herzegovina,BIH
+25,Belarus,BLR
+26,Belize,BLZ
+27,Bermuda,BMU
+28,Bolivia,BOL
+29,Brazil,BRA
+30,Barbados,BRB
+31,Brunei,BRN
+32,Bhutan,BTN
+33,Botswana,BWA
+34,Central African Republic,CAF
+35,Canada,CAN
+36,Switzerland,CHE
+37,Chile,CHL
+38,China,CHN
+39,Cote d'Ivoire,CIV
+40,Cameroon,CMR
+41,Democratic Republic of Congo,COD
+42,Congo,COG
+43,Cook Islands,COK
+44,Colombia,COL
+45,Comoros,COM
+46,Cape Verde,CPV
+47,Costa Rica,CRI
+48,Cuba,CUB
+49,Curacao,CUW
+50,Christmas Island,CXR
+51,Cyprus,CYP
+52,Czechia,CZE
+53,Germany,DEU
+54,Djibouti,DJI
+55,Dominica,DMA
+56,Denmark,DNK
+57,Dominican Republic,DOM
+58,Algeria,DZA
+59,Ecuador,ECU
+60,Egypt,EGY
+61,Eritrea,ERI
+62,Spain,ESP
+63,Estonia,EST
+64,Ethiopia,ETH
+65,Finland,FIN
+66,Fiji,FJI
+67,France,FRA
+68,Faroe Islands,FRO
+69,Micronesia (country),FSM
+70,Gabon,GAB
+71,United Kingdom,GBR
+72,Georgia,GEO
+73,Ghana,GHA
+74,Guinea,GIN
+75,Guadeloupe,GLP
+76,Gambia,GMB
+77,Guinea-Bissau,GNB
+78,Equatorial Guinea,GNQ
+79,Greece,GRC
+80,Grenada,GRD
+81,Greenland,GRL
+82,Guatemala,GTM
+83,French Guiana,GUF
+84,Guyana,GUY
+85,Hong Kong,HKG
+86,Honduras,HND
+87,Croatia,HRV
+88,Haiti,HTI
+89,Hungary,HUN
+90,Indonesia,IDN
+91,India,IND
+92,Ireland,IRL
+93,Iran,IRN
+94,Iraq,IRQ
+95,Iceland,ISL
+96,Israel,ISR
+97,Italy,ITA
+98,Jamaica,JAM
+99,Jordan,JOR
+100,Japan,JPN
+101,Kazakhstan,KAZ
+102,Kenya,KEN
+103,Kyrgyzstan,KGZ
+104,Cambodia,KHM
+105,Kiribati,KIR
+106,Saint Kitts and Nevis,KNA
+107,South Korea,KOR
+108,Kuwait,KWT
+109,Laos,LAO
+110,Lebanon,LBN
+111,Liberia,LBR
+112,Libya,LBY
+113,Saint Lucia,LCA
+114,Liechtenstein,LIE
+115,Sri Lanka,LKA
+116,Lesotho,LSO
+117,Lithuania,LTU
+118,Luxembourg,LUX
+119,Latvia,LVA
+120,Macao,MAC
+121,Morocco,MAR
+122,Moldova,MDA
+123,Madagascar,MDG
+124,Maldives,MDV
+125,Mexico,MEX
+126,Marshall Islands,MHL
+127,North Macedonia,MKD
+128,Mali,MLI
+129,Malta,MLT
+130,Myanmar,MMR
+131,Montenegro,MNE
+132,Mongolia,MNG
+133,Mozambique,MOZ
+134,Mauritania,MRT
+135,Montserrat,MSR
+136,Martinique,MTQ
+137,Mauritius,MUS
+138,Malawi,MWI
+139,Malaysia,MYS
+140,Mayotte,MYT
+141,Namibia,NAM
+142,New Caledonia,NCL
+143,Niger,NER
+144,Nigeria,NGA
+145,Nicaragua,NIC
+146,Niue,NIU
+147,Netherlands,NLD
+148,Norway,NOR
+149,Nepal,NPL
+150,Nauru,NRU
+151,New Zealand,NZL
+152,Oman,OMN
+153,Pakistan,PAK
+154,Panama,PAN
+155,Peru,PER
+156,Philippines,PHL
+157,Palau,PLW
+158,Papua New Guinea,PNG
+159,Poland,POL
+160,North Korea,PRK
+161,Portugal,PRT
+162,Paraguay,PRY
+163,Palestine,PSE
+164,French Polynesia,PYF
+165,Qatar,QAT
+166,Reunion,REU
+167,Romania,ROU
+168,Russia,RUS
+169,Rwanda,RWA
+170,Saudi Arabia,SAU
+171,Sudan,SDN
+172,Senegal,SEN
+173,Singapore,SGP
+174,Saint Helena,SHN
+175,Solomon Islands,SLB
+176,Sierra Leone,SLE
+177,El Salvador,SLV
+178,Somalia,SOM
+179,Saint Pierre and Miquelon,SPM
+180,Serbia,SRB
+181,South Sudan,SSD
+182,Sao Tome and Principe,STP
+183,Suriname,SUR
+184,Slovakia,SVK
+185,Slovenia,SVN
+186,Sweden,SWE
+187,Eswatini,SWZ
+188,Sint Maarten (Dutch part),SXM
+189,Seychelles,SYC
+190,Syria,SYR
+191,Turks and Caicos Islands,TCA
+192,Chad,TCD
+193,Togo,TGO
+194,Thailand,THA
+195,Tajikistan,TJK
+196,Turkmenistan,TKM
+197,East Timor,TLS
+198,Tonga,TON
+199,Trinidad and Tobago,TTO
+200,Tunisia,TUN
+201,Turkey,TUR
+202,Tuvalu,TUV
+203,Taiwan,TWN
+204,Tanzania,TZA
+205,Uganda,UGA
+206,Ukraine,UKR
+207,Uruguay,URY
+208,United States,USA
+209,Uzbekistan,UZB
+210,Saint Vincent and the Grenadines,VCT
+211,Venezuela,VEN
+212,British Virgin Islands,VGB
+213,Vietnam,VNM
+214,Vanuatu,VUT
+215,Wallis and Futuna,WLF
+216,Samoa,WSM
+217,Yemen,YEM
+218,South Africa,ZAF
+219,Zambia,ZMB
+220,Zimbabwe,ZWE

@@ -1,0 +1,33 @@
+entity,code,grund,anzahl
+Africa,OWID_AFR,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,142
+Africa (GCP),,Code fehlt,176
+Asia,OWID_ASI,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,276
+Asia (GCP),,Code fehlt,176
+Asia (excl. China and India),,Code fehlt,276
+Central America (GCP),,Code fehlt,176
+Europe,OWID_EUR,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,276
+Europe (GCP),,Code fehlt,176
+Europe (excl. EU-27),,Code fehlt,276
+Europe (excl. EU-28),,Code fehlt,276
+European Union (27),OWID_EU27,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,234
+European Union (28),,Code fehlt,276
+High-income countries,OWID_HIC,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,276
+International aviation,,Code fehlt,76
+International shipping,,Code fehlt,76
+Kosovo,OWID_KOS,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,32
+Kuwaiti Oil Fires (GCP),,Code fehlt,33
+Low-income countries,OWID_LIC,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,117
+Lower-middle-income countries,OWID_LMC,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,276
+Middle East (GCP),,Code fehlt,176
+Non-OECD (GCP),,Code fehlt,176
+North America,OWID_NAM,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,241
+North America (GCP),,Code fehlt,176
+North America (excl. USA),,Code fehlt,241
+OECD (GCP),,Code fehlt,176
+Oceania,OWID_OCE,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,276
+Oceania (GCP),,Code fehlt,176
+Ryukyu Islands (GCP),,Code fehlt,40
+South America,OWID_SAM,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,182
+South America (GCP),,Code fehlt,176
+Upper-middle-income countries,OWID_UMC,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,176
+World,OWID_WRL,Code nicht offiziell nach ISO 3166-1 Alpha-3 zugeteilt,276

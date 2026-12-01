@@ -9,6 +9,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Year;
 import java.util.List;
 import java.util.Optional;
 
@@ -72,6 +73,8 @@ public class EmissionService {
             BigDecimal co2Value,
             String source) {
 
+        validateEmissionData(countryId, year, co2Value, source);
+
         Country country = countryRepository.findById(countryId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
@@ -89,7 +92,7 @@ public class EmissionService {
         emission.setCountry(country);
         emission.setYear(year);
         emission.setCo2Value(co2Value);
-        emission.setSource(source);
+        emission.setSource(source.strip());
 
         return emissionRepository.save(emission);
     }
@@ -101,6 +104,13 @@ public class EmissionService {
             Integer year,
             BigDecimal co2Value,
             String source) {
+
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Die Datensatz-ID ist ungültig.");
+        }
+
+        validateEmissionData(countryId, year, co2Value, source);
 
         Emission emission = emissionRepository.findById(id)
                 .orElseThrow(() ->
@@ -126,9 +136,63 @@ public class EmissionService {
         emission.setCountry(country);
         emission.setYear(year);
         emission.setCo2Value(co2Value);
-        emission.setSource(source);
+        emission.setSource(source.strip());
 
         return emissionRepository.save(emission);
+    }
+
+    private void validateEmissionData(
+            Long countryId,
+            Integer year,
+            BigDecimal co2Value,
+            String source) {
+
+        if (countryId == null || countryId <= 0) {
+            throw new IllegalArgumentException(
+                    "Bitte wählen Sie ein gültiges Land aus.");
+        }
+
+        if (year == null) {
+            throw new IllegalArgumentException(
+                    "Bitte geben Sie ein Erhebungsjahr an.");
+        }
+
+        if (year < 1750 || year > Year.now().getValue()) {
+            throw new IllegalArgumentException(
+                    "Das Erhebungsjahr muss zwischen 1750 und dem aktuellen Jahr liegen.");
+        }
+
+        if (co2Value == null) {
+            throw new IllegalArgumentException(
+                    "Bitte geben Sie einen Emissionswert an.");
+        }
+
+        if (co2Value.signum() < 0) {
+            throw new IllegalArgumentException(
+                    "Der Emissionswert darf nicht negativ sein.");
+        }
+
+        if (co2Value.stripTrailingZeros().scale() > 3) {
+            throw new IllegalArgumentException(
+                    "Der Emissionswert darf maximal drei Nachkommastellen besitzen.");
+        }
+
+        if (co2Value.compareTo(
+                new BigDecimal("99999999999999999.999")) > 0) {
+
+            throw new IllegalArgumentException(
+                    "Der Emissionswert überschreitet den zulässigen Maximalwert.");
+        }
+
+        if (source == null || source.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Bitte geben Sie eine Datenquelle an.");
+        }
+
+        if (source.strip().length() > 500) {
+            throw new IllegalArgumentException(
+                    "Die Datenquelle darf maximal 500 Zeichen enthalten.");
+        }
     }
 
     private String normalizeSearch(String search) {

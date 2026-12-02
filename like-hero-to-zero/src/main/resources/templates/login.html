@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmelden | Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <div class="container navigation">
+            <a th:href="@{/}">Like Hero To Zero</a>
+            <nav>
+                <a th:href="@{/}">Startseite</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container login-page">
+
+        <section class="login-card">
+            <h1>Anmelden</h1>
+            <p>Zugang für registrierte Wissenschaftler.</p>
+
+            <p class="error-message"
+               th:if="${errorMessage}"
+               th:text="${errorMessage}">
+            </p>
+
+            <form method="post" th:action="@{/login}">
+
+                <label for="username">Benutzername</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       required>
+
+                <label for="password">Passwort</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       required>
+
+                <button type="submit">Anmelden</button>
+
+            </form>
+
+            <a th:href="@{/}">Zurück zur Startseite</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container navigation">
+            <p>&copy; Like Hero To Zero</p>
+            <nav>
+                <a th:href="@{/impressum}">Impressum</a>
+                <a th:href="@{/datenschutz}">Datenschutz</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

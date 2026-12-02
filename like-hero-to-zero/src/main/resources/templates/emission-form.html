@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Emissionsdaten</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <div class="container navigation">
+            <a th:href="@{/}">Like Hero To Zero</a>
+            <nav>
+                <a th:href="@{/}">Startseite</a>
+                <a th:href="@{/admin}">Verwaltung</a>
+
+                <form method="post" th:action="@{/logout}">
+                    <button type="submit">Abmelden</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container form-page">
+
+        <a th:href="@{/admin}">
+            ← Zurück zum Verwaltungsbereich
+        </a>
+
+        <h1 th:text="${pageTitle}"></h1>
+
+        <section class="form-card">
+
+            <h2>Emissionsdaten</h2>
+
+            <p class="error-message"
+               th:if="${errorMessage}"
+               th:text="${errorMessage}">
+            </p>
+
+            <form method="post"
+                  th:action="@{${formAction}}"
+                  th:object="${emissionForm}">
+
+                <label for="countryId">Land *</label>
+                <select id="countryId"
+                        th:field="*{countryId}"
+                        required>
+
+                    <option value="">Land auswählen</option>
+
+                    <option th:each="country : ${countries}"
+                            th:value="${country.id}"
+                            th:text="${country.name}">
+                    </option>
+
+                </select>
+
+                <label for="year">Erhebungsjahr *</label>
+                <input type="number"
+                       id="year"
+                       th:field="*{year}"
+                       required>
+
+                <label for="co2Value">CO₂-Emissionen (t) *</label>
+                <input type="number"
+                       id="co2Value"
+                       th:field="*{co2Value}"
+                       min="0"
+                       step="0.001"
+                       required>
+
+                <label for="source">Datenquelle *</label>
+                <input type="text"
+                       id="source"
+                       th:field="*{source}"
+                       maxlength="500"
+                       required>
+
+                <p>* Pflichtfelder</p>
+
+                <div class="form-actions">
+                    <button type="submit">Speichern</button>
+                    <a th:href="@{/admin}">Abbrechen</a>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container navigation">
+            <p>&copy; Like Hero To Zero</p>
+            <nav>
+                <a th:href="@{/impressum}">Impressum</a>
+                <a th:href="@{/datenschutz}">Datenschutz</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

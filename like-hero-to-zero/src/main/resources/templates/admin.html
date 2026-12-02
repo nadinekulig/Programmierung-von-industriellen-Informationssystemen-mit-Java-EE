@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verwaltungsbereich | Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <div class="container navigation">
+            <a th:href="@{/}">Like Hero To Zero</a>
+            <nav>
+                <a th:href="@{/}">Startseite</a>
+                <a th:href="@{/admin}">Verwaltung</a>
+
+                <form method="post" th:action="@{/logout}">
+                    <button type="submit">Abmelden</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container admin-page">
+
+        <section class="hero">
+            <p>Geschützter Bereich</p>
+            <h1>Verwaltungsbereich</h1>
+            <p>Emissionsdaten erfassen, verwalten und aktualisieren.</p>
+            <p>Angemeldet als: Wissenschaftler</p>
+        </section>
+
+        <section class="emissions">
+
+            <div class="section-header">
+                <h2>Emissionsdatensätze</h2>
+                <a class="button" th:href="@{/admin/emissions/new}">
+                    + Datensatz hinzufügen
+                </a>
+            </div>
+
+            <p class="success-message"
+               th:if="${successMessage}"
+               th:text="${successMessage}">
+            </p>
+
+            <p class="error-message"
+               th:if="${errorMessage}"
+               th:text="${errorMessage}">
+            </p>
+
+            <form method="get" th:action="@{/admin}" class="filters">
+
+                <input type="search"
+                       name="search"
+                       placeholder="Land suchen..."
+                       aria-label="Land suchen"
+                       th:value="${search}">
+
+                <select name="year" aria-label="Erhebungsjahr">
+                    <option value="">Alle Jahre</option>
+                    <option th:each="availableYear : ${availableYears}"
+                            th:value="${availableYear}"
+                            th:text="${availableYear}"
+                            th:selected="${availableYear == year}">
+                    </option>
+                </select>
+
+                <select name="sort" aria-label="Sortierung">
+                    <option value="country-asc"
+                            th:selected="${sort == 'country-asc'}">
+                        Land A – Z
+                    </option>
+                    <option value="country-desc"
+                            th:selected="${sort == 'country-desc'}">
+                        Land Z – A
+                    </option>
+                    <option value="emissions-asc"
+                            th:selected="${sort == 'emissions-asc'}">
+                        Emissionen aufsteigend
+                    </option>
+                    <option value="emissions-desc"
+                            th:selected="${sort == 'emissions-desc'}">
+                        Emissionen absteigend
+                    </option>
+                </select>
+
+                <button type="submit">Anwenden</button>
+                <a th:href="@{/admin}">Zurücksetzen</a>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Land</th>
+                            <th>Jahr</th>
+                            <th>CO₂-Emissionen (t)</th>
+                            <th>Datenquelle</th>
+                            <th>Aktion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="emission : ${emissions}">
+                            <td th:text="${emission.country.name}"></td>
+                            <td th:text="${emission.year}"></td>
+                            <td th:text="${emission.co2Value}"></td>
+                            <td th:text="${emission.source}"></td>
+                            <td>
+                                <a th:href="@{/admin/emissions/edit/{id}(id=${emission.id})}">
+                                    Bearbeiten
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(emissions)}">
+                            <td colspan="5">Keine Datensätze gefunden.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container navigation">
+            <p>&copy; Like Hero To Zero</p>
+            <nav>
+                <a th:href="@{/impressum}">Impressum</a>
+                <a th:href="@{/datenschutz}">Datenschutz</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <div class="container navigation">
+            <a th:href="@{/}">Like Hero To Zero</a>
+            <nav>
+                <a th:href="@{/}">Startseite</a>
+                <a th:href="@{/login}">Anmelden</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p>Global Emissions Monitor</p>
+            <h1>Global emissions.</h1>
+            <h2>Understanding our impact.</h2>
+            <p>
+                Entdecken Sie die aktuellen CO₂-Emissionen verschiedener
+                Länder und erhalten Sie Einblicke in die globalen
+                Emissionsdaten.
+            </p>
+        </section>
+
+        <section class="emissions">
+            <h2>Emissionsdaten nach Ländern</h2>
+            <p>Zuletzt verfügbare Emissionswerte je Land</p>
+
+            <form method="get" th:action="@{/}" class="filters">
+
+                <input type="search"
+                       name="search"
+                       placeholder="Land suchen..."
+                       aria-label="Land suchen"
+                       th:value="${search}">
+
+                <select name="sort" aria-label="Sortierung">
+                    <option value="country-asc"
+                            th:selected="${sort == 'country-asc'}">
+                        Land A – Z
+                    </option>
+                    <option value="country-desc"
+                            th:selected="${sort == 'country-desc'}">
+                        Land Z – A
+                    </option>
+                    <option value="emissions-asc"
+                            th:selected="${sort == 'emissions-asc'}">
+                        Emissionen aufsteigend
+                    </option>
+                    <option value="emissions-desc"
+                            th:selected="${sort == 'emissions-desc'}">
+                        Emissionen absteigend
+                    </option>
+                </select>
+
+                <button type="submit">Anwenden</button>
+                <a th:href="@{/}">Zurücksetzen</a>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Land</th>
+                            <th>Jahr</th>
+                            <th>CO₂-Emissionen (t)</th>
+                            <th>Datenquelle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="emission : ${emissions}">
+                            <td th:text="${emission.country.name}"></td>
+                            <td th:text="${emission.year}"></td>
+                            <td th:text="${emission.co2Value}"></td>
+                            <td th:text="${emission.source}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(emissions)}">
+                            <td colspan="4">Keine Datensätze gefunden.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Datenquelle: Our World in Data – Angaben in Tonnen CO₂</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container navigation">
+            <p>&copy; Like Hero To Zero</p>
+            <nav>
+                <a th:href="@{/impressum}">Impressum</a>
+                <a th:href="@{/datenschutz}">Datenschutz</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

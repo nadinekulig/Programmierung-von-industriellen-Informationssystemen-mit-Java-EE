@@ -10,7 +10,15 @@
 
     <header>
         <div class="container navigation">
-            <a th:href="@{/}">Like Hero To Zero</a>
+            <a th:href="@{/}" class="logo">
+                     <img th:src="@{/images/logo-full.png}"
+                    class="logo-full"
+                    alt="Like Hero To Zero">
+
+                    <img th:src="@{/images/logo-reduced.png}"
+                    class="logo-reduced"
+                    alt="Like Hero To Zero">
+            </a>
             <nav>
                 <a th:href="@{/}">Startseite</a>
                 <a th:href="@{/admin}">Verwaltung</a>

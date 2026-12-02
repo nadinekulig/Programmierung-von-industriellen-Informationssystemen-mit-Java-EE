@@ -5,12 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verwaltungsbereich | Like Hero To Zero</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png"
+      th:href="@{/images/favicon.png}">
 </head>
 <body>
 
     <header>
-        <div class="container navigation">
-            <a th:href="@{/}">Like Hero To Zero</a>
+            <div class="container navigation">
+                 <a th:href="@{/}" class="logo">
+                     <img th:src="@{/images/logo-full.png}"
+                    class="logo-full"
+                    alt="Like Hero To Zero">
+
+                    <img th:src="@{/images/logo-reduced.png}"
+                    class="logo-reduced"
+                    alt="Like Hero To Zero">
+                 </a>
             <nav>
                 <a th:href="@{/}">Startseite</a>
                 <a th:href="@{/admin}">Verwaltung</a>
@@ -109,7 +119,8 @@
                             <td th:text="${emission.co2Value}"></td>
                             <td th:text="${emission.source}"></td>
                             <td>
-                                <a th:href="@{/admin/emissions/edit/{id}(id=${emission.id})}">
+                                <a  class="button-secondary"
+                                    th:href="@{/admin/emissions/edit/{id}(id=${emission.id})}">
                                     Bearbeiten
                                 </a>
                             </td>

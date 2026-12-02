@@ -1,81 +1,89 @@
 # Like Hero To Zero
 
-Fallstudie im Modul IPWA02-01 - Programmierung von industriellen Informationssystemen mit Java EE
-an der IU University of Applied Sciences.
+Like Hero To Zero ist eine Webanwendung zur Anzeige und Pflege weltweiter CO₂-Emissionsdaten. Der Prototyp entstand im Rahmen der Fallstudie zum Modul IPWA02-01 „Programmierung von industriellen Informationssystemen mit Java EE“ an der IU Internationalen Hochschule.
 
-## Projektbeschreibung
+## Funktionsumfang
 
-Like Hero To Zero ist eine Webanwendung zur Anzeige und Verwaltung weltweiter CO₂-Emissionsdaten.
+- **Öffentliche Startseite:** Zeigt je Land oder Gebiet den zuletzt verfügbaren Emissionswert mit Erhebungsjahr, CO₂-Ausstoß in Tonnen und Datenquelle. Die Tabelle lässt sich nach Ländernamen durchsuchen und nach Land oder Emissionswert sortieren.
+- **Geschützter Verwaltungsbereich:** Nach der Anmeldung sind auch historische Datensätze zugänglich. Die Tabelle bietet zusätzlich einen Jahresfilter. Benutzer mit der Rolle `SCIENTIST` können Datensätze anlegen und bearbeiten. Die Anwendung validiert Eingaben serverseitig.
 
-Besucher können ohne Anmeldung die zuletzt verfügbaren Emissionswerte verschiedener Länder einsehen.
-Registrierte Wissenschaftler können über einen geschützten Verwaltungsbereich neue Datensätze hinzufügen
-und bestehende Datensätze bearbeiten.
+Die Anwendung verwendet Java 21, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Security, Thymeleaf und MySQL. Der Maven Wrapper liegt im Projektverzeichnis.
 
-## Funktionen
+## Lokale Einrichtung unter Windows
 
-- Öffentliche Anzeige aktueller Emissionsdaten
-- Suche nach Ländern
-- Sortierung der Emissionsdaten
-- Anmeldung und Abmeldung
-- Geschützter Verwaltungsbereich
-- Filterung nach Erhebungsjahr
-- Hinzufügen und Bearbeiten von Datensätzen
-- Validierung von Formulareingaben
-- Responsive Darstellung
+Voraussetzungen sind ein JDK 21, Git, ein lokaler MySQL-Server auf Port 3306 und ein MySQL-Administratorkonto zur Ersteinrichtung. Die folgenden Importschritte verwenden MySQL Workbench.
 
-## Verwendete Technologien
-
-- Java 21
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Spring Security
-- Tyhmeleaf
-- MySQL
-- Maven
-- HTML und CSS
-
-## Voraussetzungen
-
-- Java Developtment Kit (JDK) 21
-- MySQL Server
-- Git
-
-## Installation und Ausführung
-
-1. Repository klonen.
-2. Das Projektverzeichnis "like-hero-to-zero" öffnen.
-3. Die MySQL-Datenbank "like_hero_to_zero" anlegen.
-4. Den Datenbankbenutzer entsprechend der "application.properties" konfigurieren.
-5. Das Datenbankpasswort als Umgebungsvariable 'DB_PASSWORD' hinterlegen.
-6. Die Anwendung über den Maven Wrapper starten.
-
-Unter Windows:
+### 1. Projekt herunterladen
 
 ```powershell
+git clone https://github.com/nadinekulig/Programmierung-von-industriellen-Informationssystemen-mit-Java-EE.git
+cd Programmierung-von-industriellen-Informationssystemen-mit-Java-EE/like-hero-to-zero
+```
+
+### 2. Datenbank und Benutzer anlegen
+
+Als MySQL-Administrator ausführen und den Platzhalter durch ein eigenes lokales Passwort ersetzen.
+
+```sql
+CREATE DATABASE like_hero_to_zero CHARACTER SET utf8mb4;
+CREATE USER 'lhtz_app'@'localhost' IDENTIFIED BY 'DEIN_LOKALES_PASSWORT';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES
+ON like_hero_to_zero.* TO 'lhtz_app'@'localhost';
+```
+
+Die Zugangsdaten müssen zur [Anwendungskonfiguration](like-hero-to-zero/src/main/resources/application.properties) passen. In PowerShell das Datenbankpasswort für die aktuelle Sitzung setzen und die Anwendung erstmals starten.
+
+```powershell
+$env:DB_PASSWORD = Read-Host 'Passwort für lhtz_app' -MaskInput
 .\mvnw.cmd spring-boot:run
 ```
 
-Die Anwendung ist anschließend unter folgender Adresse erreichbar:
+`-MaskInput` setzt PowerShell 7.2 oder neuer voraus. Unter Windows PowerShell 5.1 kann `Read-Host 'Passwort für lhtz_app'` verwendet werden, wobei die Eingabe sichtbar ist.
 
-http://localhost:8080
+Beim ersten Start legt Hibernate die Tabellen an. Sobald die Anwendung gestartet ist, kann sie mit `Strg+C` beendet werden.
 
-Die vorbereiteten Emissionsdaten befinden sich im Verzeichnis 'data'.
-Weitere Informationen zur Datenaufbereitung sind in der dortigen README enthalten.
+### 3. Emissionsdaten importieren
 
-Für den Zugang zum Verwaltungsbereich wird ein Benutzerkonto in der Datenbank benötigt.
+In MySQL Workbench mit der Datenbank verbinden. Im Schema `like_hero_to_zero` per Rechtsklick auf die jeweilige Tabelle den **Table Data Import Wizard** öffnen. Die vorhandenen Tabellen als Ziel wählen, die CSV-Kopfzeile für die Spaltenzuordnung verwenden und UTF-8 als Dateikodierung einstellen.
+
+| Reihenfolge | Datei im Projektverzeichnis | Zieltabelle | Spaltenzuordnung |
+|---|---|---|---|
+| 1 | `data/countries.csv` | `countries` | `id`, `name`, `iso_code` |
+| 2 | `data/emissions.csv` | `emissions` | `country_id`, `year`, `co2_value`, `source` |
+
+Die Länder-IDs müssen aus der CSV übernommen werden, weil die Emissionsdaten darauf verweisen. Die IDs der Emissionsdatensätze erzeugt MySQL automatisch. Der Erstimport ist für leere Tabellen vorgesehen.
+
+```sql
+USE like_hero_to_zero;
+SELECT COUNT(*) AS laender_und_gebiete FROM countries; -- 220
+SELECT COUNT(*) AS emissionsdatensaetze FROM emissions; -- 24109
+```
+
+### 4. Anwendung starten und optional den Verwaltungszugang einrichten
+
+Für den öffentlichen Bereich genügt ein erneuter Start mit `.\mvnw.cmd spring-boot:run`. Die Startseite ist unter [localhost:8080](http://localhost:8080/) erreichbar.
+
+Für den Verwaltungsbereich vor dem Start in derselben PowerShell-Sitzung zusätzlich ein Passwort für das lokale Konto `scientist` setzen.
+
+```powershell
+$env:SCIENTIST_PASSWORD = Read-Host 'Passwort für scientist' -MaskInput
+.\mvnw.cmd spring-boot:run
+```
+
+Die Anwendung legt das Konto beim Start an, wenn ein Passwort gesetzt ist und der Benutzer noch fehlt. Sie speichert einen BCrypt-Hash. Bei einem vorhandenen Konto bleibt das bisherige Passwort gültig. Die Anmeldung erfolgt unter [localhost:8080/login](http://localhost:8080/login).
 
 ## Datenquelle
 
-Die Emissionsdaten stammen von Our World in Data und basieren auf dem Global Carbon Budget.
-
-https://ourworldindata.org/grapher/annual-co2-emissions-per-country
+Die Emissionsdaten stammen aus [Annual CO₂ emissions von Our World in Data](https://ourworldindata.org/grapher/annual-co2-emissions-per-country) und basieren auf dem Global Carbon Budget. Der vorbereitete Importbestand umfasst 220 Länder und Gebiete und 24.109 Emissionsdatensätze für den Zeitraum 1750–2025. Details zu Aufbereitung, Ausschlüssen und Prüfungen stehen in der [Datendokumentation](like-hero-to-zero/data/README.md).
 
 ## Tests
 
-Die Persistenz- und Service-Schicht wurden durch Integrationstests überprüft. Zusätzlich wurden die Funktionen der 
-Webanwendung manuell im Browser getestet.
+Das Projekt enthält 28 Integrationsfälle für Persistenz und Service sowie einen separaten Spring-Kontexttest. Für den vollständigen Lauf wird ein unveränderter MySQL-Importbestand mit leerer Tabelle `users` benötigt. Die Persistenztests prüfen diese Ausgangszahlen. Die Tests daher auf einem frischen lokalen Datenbestand vor Einrichtung des Verwaltungskontos und vor Änderungen an den Emissionsdaten ausführen.
 
-## Projektstatus
+```powershell
+Remove-Item Env:SCIENTIST_PASSWORD -ErrorAction SilentlyContinue
+.\mvnw.cmd test
+```
 
-Abgeschlossener Prototyp im Rahmen einer universitären Fallstudie.
+Auch für den Testlauf muss `DB_PASSWORD` in der aktuellen Sitzung gesetzt sein. Für einen manuellen Funktionstest im Browser lassen sich die öffentliche Suche und Sortierung, die Zugriffssperre für `/admin`, die Anmeldung, der Jahresfilter, das Anlegen und Bearbeiten von Datensätzen sowie die Abmeldung prüfen.
+
